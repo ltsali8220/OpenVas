@@ -1,0 +1,22 @@
+services:
+  openvas:
+    image: immauss/openvas:latest
+    container_name: openvas
+    restart: unless-stopped
+    ports:
+      - "8080:9392"   # Web UI  -> http://localhost:8080
+      - "9390:9390"   # GMP API -> for gvm-tools / CLI access
+    environment:
+      - USERNAME=admin
+      - PASSWORD=admin
+      - AUTO_SYNC=FALSE
+      - RELAYHOST=localhost
+      - SMTPPORT=25
+    volumes:
+      - openvas_data:/data
+      - ./sync.sh:/scripts/sync.sh:ro
+    shm_size: "2gb"
+
+volumes:
+  openvas_data:
+    name: openvas_data
